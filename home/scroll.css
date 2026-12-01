@@ -1,0 +1,372 @@
+#home-scroll {
+  --scroll-ink: #24322a;
+  --scroll-paper: #f3ecdc;
+  --scroll-rule: #cdbfa8;
+  --scroll-red: #9c3829;
+  --scroll-serif: "Jianghu Noto Serif SC", var(--serif);
+  --longscroll-width: min(calc(100% - 112px), 1240px);
+  --scroll-read: 0;
+  color: var(--scroll-ink);
+  background: var(--scroll-paper);
+}
+
+#home-scroll section[id] { scroll-margin-top: 75px; }
+
+#home-scroll .scroll-home__hero {
+  --look-x: 0px;
+  --look-y: 0px;
+  --roll-offset: 0px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  min-height: clamp(613px, 78vh, 810px);
+  color: #fcf2df;
+  background: #152019;
+}
+
+#home-scroll .scroll-home__landscape {
+  position: absolute;
+  z-index: -3;
+  inset: -24px -22px -24px;
+  transform: translate3d(var(--look-x), calc(var(--look-y) + var(--roll-offset)), 0) scale(1.105);
+  background: url("assets/landscape.webp") 64% 51% / cover no-repeat #18231b;
+  transition: transform .9s cubic-bezier(.16, .6, .3, 1);
+}
+
+#home-scroll .scroll-home__hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg,#101914ec 0%,#172119de 24%,#172019a1 43%,#1a231c0f 70%),
+    linear-gradient(0deg,#101a16ed 0%,#131b185e 26%,transparent 52%);
+  content: "";
+  pointer-events: none;
+}
+
+#home-scroll .scroll-home__mist {
+  position: absolute;
+  z-index: -2;
+  inset: 12% -20% 0;
+  background:
+    radial-gradient(ellipse at 73% 52%, #d7ddcc2e 0%, transparent 33%),
+    radial-gradient(ellipse at 84% 78%, #bdcac01c 0%, transparent 33%);
+  animation: roll-mist 15s ease-in-out infinite alternate;
+}
+
+@keyframes roll-mist {
+  from { transform: translate3d(3%, 3%, 0); opacity: .38; }
+  to { transform: translate3d(-8%, -3%, 0); opacity: .78; }
+}
+
+#home-scroll .scroll-home__embers {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#home-scroll .scroll-home__hero-inner {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  width: var(--longscroll-width);
+  padding-block: clamp(100px, 13vh, 152px) 76px;
+  margin-inline: auto;
+}
+
+#home-scroll .scroll-home__intro {
+  animation: roll-awake .85s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes roll-awake {
+  from { opacity: 0; transform: translateY(19px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#home-scroll .scroll-home__kicker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 23px;
+  color: #e7d6bf;
+  font: 600 14px/1.4 var(--scroll-serif);
+  letter-spacing: .23em;
+}
+
+#home-scroll .scroll-home__seal {
+  display: grid;
+  width: 34px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #e4a58e99;
+  border-radius: 3px 1px 2px 1px;
+  background: #932f24;
+  box-shadow: inset 0 0 0 2px #691d15;
+  color: #f8e9d2;
+  font: 400 22px/1 "Jianghu Ma Shan Zheng", var(--serif);
+  letter-spacing: 0;
+  transform: rotate(-6deg);
+}
+
+#home-scroll .scroll-home__hero h1 {
+  margin: 0 0 26px -.065em;
+  color: #fff0d9;
+  font: 400 clamp(77px, 8.95vw, 139px)/.99 "Jianghu Ma Shan Zheng", var(--serif);
+  letter-spacing: .047em;
+  text-shadow: 0 3px 24px #11170f80;
+}
+
+#home-scroll .scroll-home__lede {
+  max-width: 28em;
+  margin: 0;
+  color: #f1e4cd;
+  font: 500 clamp(15px, 1.55vw, 18px)/1.88 var(--scroll-serif);
+  letter-spacing: .035em;
+}
+
+#home-scroll .scroll-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 33px;
+}
+
+#home-scroll .scroll-home__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 49px;
+  padding: 9px 18px;
+  border: 1px solid #ba886a;
+  border-radius: 2px;
+  color: #fff3df;
+  font: 660 14px/1.5 var(--sans);
+  letter-spacing: .035em;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+#home-scroll .scroll-home__button span { font: 400 19px/1 var(--sans); transition: transform .22s ease; }
+#home-scroll .scroll-home__button--primary { background: #9d3a2b; }
+#home-scroll .scroll-home__button--primary:hover { background: #b94c3a; border-color: #edb193; }
+#home-scroll .scroll-home__button--primary:hover span { transform: translateX(3px); }
+#home-scroll .scroll-home__button--secondary { background: #21281f90; border-color: #ccba9ba0; }
+#home-scroll .scroll-home__button--secondary:hover { background: #3c4934; border-color: #f0dec0; }
+#home-scroll .scroll-home__button--secondary:hover span { transform: translateY(3px); }
+
+#home-scroll .scroll-home__hero :focus-visible,
+#home-scroll .scroll-home__end :focus-visible { outline-color: #f6daac; }
+
+#home-scroll .scroll-home__discovery {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 12px 36px 12px 0;
+  color: #fff0d4;
+  text-decoration: none;
+}
+
+#home-scroll .scroll-home__discovery > span:first-child { color: #e3c7a4; font-size: 12px; }
+
+#home-scroll .scroll-home__discovery strong {
+  font: 700 clamp(19px, 1.7vw, 25px)/1.35 var(--scroll-serif);
+}
+
+#home-scroll .scroll-home__discovery-arrow {
+  position: absolute;
+  right: 2px;
+  bottom: 11px;
+  color: #e9c58e;
+  font-size: 21px;
+  transition: transform .18s ease;
+}
+
+#home-scroll .scroll-home__discovery:hover .scroll-home__discovery-arrow { transform: translate(3px, -3px); }
+
+#home-scroll .scroll-home__counts {
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  width: var(--longscroll-width);
+  gap: 0;
+  margin: 0 auto;
+  padding: 17px 0 23px;
+  border-top: 1px solid #e0c59842;
+}
+
+#home-scroll .scroll-home__counts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 0 clamp(11px, 2.4vw, 34px);
+  border-inline-start: 1px solid #e0c59847;
+}
+
+#home-scroll .scroll-home__counts > div:first-child { padding-inline-start: 0; border: 0; }
+#home-scroll .scroll-home__counts dt { order: 1; color: #e0c9ac; font-size: 12px; }
+#home-scroll .scroll-home__counts dd { margin: 0; color: #fff0d0; font: 600 26px/.95 var(--serif); }
+
+#home-scroll .scroll-home__chapters {
+  position: sticky;
+  z-index: 12;
+  top: 0;
+  border-bottom: 1px solid #dacdb4;
+  background: #f4eddef2;
+  box-shadow: 0 2px 14px #342e2112;
+}
+
+#home-scroll .scroll-home__chapters-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: var(--longscroll-width);
+  min-height: 56px;
+  margin-inline: auto;
+}
+
+#home-scroll .scroll-home__chapters-brand {
+  color: #773227;
+  font: 700 15px/1.35 var(--scroll-serif);
+  letter-spacing: .11em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#home-scroll .scroll-home__chapters-links { display: flex; gap: clamp(9px, 2.6vw, 35px); }
+#home-scroll .scroll-home__chapters-links a {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 56px;
+  color: #45544c;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#home-scroll .scroll-home__chapters-links a[aria-current] { color: var(--scroll-red); }
+
+#home-scroll .scroll-home__chapters-links a[aria-current]::after {
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  background: var(--scroll-red);
+  content: "";
+}
+
+#home-scroll .scroll-home__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #a5402e;
+  transform: scaleX(var(--scroll-read));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#home-page:not([hidden])) { scroll-behavior: smooth; }
+  #home-scroll [data-scroll-reveal] > * { transition: opacity .7s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+  #home-scroll [data-scroll-reveal]:not(.is-on-page):not(:focus-within) > * {
+    opacity: 0;
+    transform: translateY(23px);
+  }
+}
+
+#home-scroll .scroll-home__end {
+  padding-block: clamp(66px, 11vw, 138px);
+  background:
+    linear-gradient(90deg, #131e21f0 0%, #131e21dc 35%, #131e2180 70%, #131e2129 100%),
+    url("assets/night-pass.webp") 55% 60% / cover no-repeat,
+    #192726;
+  color: #f2dfbe;
+}
+
+#home-scroll .scroll-home__end-inner { width: var(--longscroll-width); margin-inline: auto; }
+#home-scroll .scroll-home__end h2 {
+  margin: 0 0 13px;
+  font: 400 clamp(44px, 5.7vw, 84px)/1.1 "Jianghu Ma Shan Zheng", var(--serif);
+}
+
+#home-scroll .scroll-home__end p { margin: 0 0 19px; color: #e6d2b6; font: 500 16px/1.6 var(--scroll-serif); }
+
+#home-scroll .scroll-home__discovery {
+  width: min(100%, 445px);
+  padding-block: 15px;
+  border-block: 1px solid #e0c5986e;
+}
+
+#home-scroll .scroll-home__end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+#home-scroll .scroll-home__shuffle,
+#home-scroll .scroll-home__end-actions a {
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #ffd498;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#home-scroll .scroll-home__shuffle { padding-inline: 1px; text-decoration-style: dashed; }
+
+@media (max-width: 900px) {
+  #home-scroll { --longscroll-width: calc(100% - 60px); }
+}
+
+@media (max-width: 735px) {
+  #home-scroll { --longscroll-width: calc(100% - 36px); }
+  #home-scroll .scroll-home__hero { min-height: clamp(492px, 74svh, 590px); }
+  #home-scroll .scroll-home__hero::after {
+    background: linear-gradient(0deg,#101914f7 0%,#19251be8 31%,#16201ab0 61%,#15201827 100%);
+  }
+  #home-scroll .scroll-home__landscape { background-position: 74% 49%; }
+  #home-scroll .scroll-home__hero-inner { align-content: end; padding-block: 110px 44px; }
+  #home-scroll .scroll-home__hero h1 { font-size: clamp(54px, 10.9vw, 78px); margin-bottom: 15px; }
+  #home-scroll .scroll-home__kicker { margin-bottom: 12px; font-size: 12px; }
+  #home-scroll .scroll-home__seal { width: 26px; height: 28px; font-size: 17px; }
+  #home-scroll .scroll-home__lede { font-size: 14px; }
+  #home-scroll .scroll-home__actions { margin-top: 18px; gap: 8px; }
+  #home-scroll .scroll-home__button { min-height: 41px; gap: 9px; padding: 8px 10px; font-size: 13px; }
+  #home-scroll .scroll-home__counts { padding: 12px 0 20px; }
+  #home-scroll .scroll-home__counts dd { font-size: 21px; }
+  #home-scroll .scroll-home__counts dt { font-size: 11px; }
+  #home-scroll .scroll-home__chapters-brand { font-size: 13px; letter-spacing: .02em; }
+  #home-scroll .scroll-home__chapters-links a { min-height: 49px; font-size: 12px; }
+  #home-scroll .scroll-home__chapters-inner { min-height: 49px; }
+  #home-scroll section[id] { scroll-margin-top: 60px; }
+  #home-scroll .scroll-home__end { background-position: 70% center; }
+}
+
+@media (max-width: 414px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand { gap: 6px; font-size: 18px; }
+  .brand .seal { width: 27px; height: 27px; }
+  .navigation { gap: 6px; }
+  .navigation a { padding-inline: 2px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home-scroll .scroll-home__embers { display: none; }
+  #home-scroll .scroll-home__landscape { transform: none; transition: none; }
+  #home-scroll :is(.scroll-home__mist, .scroll-home__intro) { animation: none; }
+}

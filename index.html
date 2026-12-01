@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <meta name="description" content="沿着时间和地点阅读金庸小说，探索江湖人物关系。">
+  <title>江湖纪行 · 金庸武侠图志</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="relations/original/fonts/fonts.css">
+  <link rel="stylesheet" href="relations/original/graph.css">
+  <link rel="stylesheet" href="relations/card.css">
+  <link rel="stylesheet" href="atlas/css/style.css">
+  <link rel="stylesheet" href="atlas/css/wuxia.css">
+  <link rel="stylesheet" href="home/scroll.css">
+  <link rel="stylesheet" href="home/journey.css">
+  <link rel="stylesheet" href="home/bonds.css">
+  <link rel="stylesheet" href="home/library.css">
+  <script defer src="events.js"></script>
+  <script defer src="atlas/js/terrain-index.js"></script>
+  <script defer src="atlas/js/china_geo_data.js?v=9a794924"></script>
+  <script defer src="atlas/js/atlas_boot.js?v=478c009f"></script>
+  <script defer src="atlas/js/map_data.js?v=7603d326"></script>
+  <script defer src="atlas/js/lore_core.js?v=bd2d95f3"></script>
+  <script defer id="atlas-app-script" src="atlas/js/app.js?v=aec2bb44" data-v-snapshots="5ff1577e" data-v-i18n="ab9b04b8" data-v-lore="97d6f306" data-v-pinyin="38dcfe01" data-v-hant="3afdab47" data-v-quiz="d1093581" data-v-quiz-poster="864bc987" data-v-narrator="d9f546a1" data-v-sources="967b840e" data-v-person="54c1dd0f" data-v-genealogy="071dbf71" data-v-feedback="17f36ed6"></script>
+  <script defer src="atlas/js/atlas_search.js?v=a506a156"></script>
+  <script defer src="atlas/js/atlas_api.js?v=bb6adb1f"></script>
+  <script defer src="atlas/js/wuxia_sect_data.js"></script>
+  <script defer src="atlas/js/wuxia_sect_layer.js"></script>
+  <script defer src="atlas/js/atlas_wuxia.js"></script>
+  <script defer src="relations/data.js"></script>
+  <script defer src="relations/original/graph.js"></script>
+  <script defer src="relations/card.js"></script>
+  <script defer src="relations/explorer.js"></script>
+  <script defer src="home/journey.js"></script>
+  <script defer src="home/bonds.js"></script>
+  <script defer src="home/library.js"></script>
+  <script defer src="home/scroll.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="home">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="江湖纪行，返回首页">
+      <span class="seal" aria-hidden="true">江湖<br>纪行</span>
+      <span>江湖纪行</span>
+    </a>
+    <nav class="navigation" aria-label="网站导航">
+      <a id="home-link" href="#home" aria-current="page">首页</a>
+      <a id="map-link" href="#map">剧情地图</a>
+      <a id="relations-link" href="#relations">人物关系</a>
+    </nav>
+    <span class="topbar-subtitle">金庸武侠图志</span>
+  </header>
+
+  <main>
+    <section id="home-page" aria-label="江湖纪行首页">
+      <div id="home-scroll"></div>
+    </section>
+
+    <section id="map-page" aria-label="剧情地图" hidden>
+  <div id="atlas-shell">
+    <header id="nav-bar">
+      <div class="brand-group">
+        <h1 id="site-heading">
+          <a class="home-link" id="act-home" href="#map" title="回到剧情地图"><span class="seal-mark" id="txt-seal">江湖时序</span></a>
+          <span class="subtitle-mark" id="txt-subtitle">历代疆域与武侠剧情</span>
+        </h1>
+      </div>
+      <div class="control-strip" role="toolbar" aria-label="地图图层与交互模式">
+        <button id="act-challenge" class="action-btn subtle challenge-trigger-btn" type="button" aria-pressed="false" title="舆图小试 · 古地名定位挑战">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.35"/>
+            <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+            <line x1="8" y1="1.3" x2="8" y2="3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <line x1="8" y1="12.5" x2="8" y2="14.7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <line x1="1.3" y1="8" x2="3.5" y2="8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <line x1="12.5" y1="8" x2="14.7" y2="8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+          <span id="lbl-challenge"><span id="lbl-challenge-full" class="chal-full">舆图小试</span><span id="lbl-challenge-short" class="chal-short">小试</span></span>
+        </button>
+        <button id="act-layers-menu" class="action-btn subtle layers-trigger-btn" type="button" aria-expanded="false" aria-controls="layers-popover" title="展开或收起地图图层开关">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8L1.5 5.2 8 8.6l6.5-3.4L8 1.8zM1.5 8.2L8 11.6l6.5-3.4M1.5 11.2L8 14.6l6.5-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="lbl-layers-btn">图层</span>
+          <span class="caret-mark" aria-hidden="true">▾</span>
+        </button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <div class="music-pill-group" role="group" aria-label="古琴雅乐">
+          <button id="act-music" class="action-btn subtle music-btn" title="播放 / 暂停古琴雅乐">
+            <svg class="btn-svg music-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <path d="M6 12.2V3.5l7-1.5v8.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="4.3" cy="12.2" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="11.3" cy="10.7" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span id="lbl-music">雅乐</span>
+          </button>
+          <button id="act-music-next" class="action-btn subtle music-next-btn is-hidden" title="切换下一首古琴曲" aria-label="切换下一首古琴曲">
+            <svg class="btn-svg" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <polygon points="3.5,3.2 10.2,8 3.5,12.8" fill="currentColor"/>
+              <line x1="12.2" y1="3.2" x2="12.2" y2="12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <button id="act-locale-menu" class="action-btn subtle locale-menu-btn" type="button" aria-expanded="false" aria-controls="locale-popover" aria-haspopup="menu" title="切换语言 / Switch language" aria-label="切换语言 / Switch language">
+          <svg class="btn-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M18.5 10l4.4 11h-2.155l-1.201-3h-4.09l-1.199 3h-2.154L16.5 10h2zM10 2v2h6v2h-1.968a18.222 18.222 0 0 1-3.62 6.301 14.864 14.864 0 0 0 2.336 1.707l-.751 1.878A17.015 17.015 0 0 1 9 13.725a16.676 16.676 0 0 1-6.201 3.548l-.536-1.929a14.7 14.7 0 0 0 5.327-3.042A18.078 18.078 0 0 1 4.767 8h2.24A16.032 16.032 0 0 0 9 10.877a16.165 16.165 0 0 0 2.91-4.876L2 6V4h6V2h2zm7.5 10.885L16.253 16h2.492L17.5 12.885z"/></svg>
+        </button>
+        <a id="act-github-star" class="action-btn subtle github-star-btn" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer" title="在 GitHub 上为「江山时序」点亮 Star" aria-label="Star on GitHub">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="star-mark" aria-hidden="true">★</span>
+          <span id="lbl-github-star">底图来源</span>
+        </a>
+        <button id="act-more-menu" class="action-btn subtle more-menu-btn" type="button" aria-expanded="false" aria-controls="more-popover" title="创作手记与更多链接" aria-label="创作手记与更多链接">
+          <span class="more-dots-mark" aria-hidden="true">⋯</span>
+        </button>
+      </div>
+
+      <div id="layers-popover" class="layers-popover is-hidden" role="dialog" aria-label="地图图层开关">
+        <div class="layers-pop-section">
+          <div class="layers-pop-heading" id="txt-layer-grp-hist">历史舆图要素</div>
+          <div class="layers-pop-grid">
+            <label class="layer-chip"><input type="checkbox" id="chk-polities" checked /><span id="lbl-polities">历史疆域</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-prefectures" checked /><span id="lbl-prefectures">一级政区</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-settlements" checked /><span id="lbl-settlements">古地名</span></label>
+            <label class="layer-chip" title="名关雄隘 · 长城 · 大运河 · 丝绸之路"><input type="checkbox" id="chk-corridors" checked /><span id="lbl-corridors">关河丝路</span></label>
+            <label class="layer-chip" title="关闭后，时间轴步进与播放仅停靠疆域变化节点"><input type="checkbox" id="chk-milestones" checked /><span id="lbl-milestones">武侠事件</span></label>
+            <label class="layer-chip" title="按小说编年显示有地点线索的门派"><input type="checkbox" id="chk-wuxia-sects" aria-describedby="wuxia-sect-status" /><span>武林门派</span></label>
+          </div>
+          <p id="wuxia-sect-status" hidden></p>
+        </div>
+        <div class="layers-pop-section">
+          <div class="layers-pop-heading" id="txt-layer-grp-mod">山川水系</div>
+          <div class="layers-pop-grid">
+            <label class="layer-chip"><input type="checkbox" id="chk-terrain" checked /><span id="lbl-terrain-chk">山川水系</span></label>
+            <label class="layer-chip" hidden><input type="checkbox" id="chk-provinces" disabled /><span id="lbl-provinces">现代省界</span></label>
+            <label class="layer-chip" hidden><input type="checkbox" id="chk-prov-names" disabled /><span id="lbl-prov-names">现代省名</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="locale-popover" class="locale-popover is-hidden" role="menu" aria-label="切换语言 / Switch language">
+        <button class="locale-pop-item is-selected" type="button" role="menuitemradio" data-locale="zh" aria-checked="true">
+          <span class="locale-pop-name">简体中文</span>
+          <span class="locale-pop-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="locale-pop-item" type="button" role="menuitemradio" data-locale="zh-tw" aria-checked="false">
+          <span class="locale-pop-name">繁體中文</span>
+          <span class="locale-pop-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="locale-pop-item" type="button" role="menuitemradio" data-locale="en" aria-checked="false">
+          <span class="locale-pop-name">English</span>
+          <span class="locale-pop-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+
+      <div id="more-popover" class="more-popover is-hidden" role="menu" aria-label="创作手记与更多链接">
+        <a id="lnk-more-story" class="more-pop-link" role="menuitem" href="https://deanchen.me/history/atlas/2026/10/25/jiangshan-map-story.html" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 2.2h8.2a1.4 1.4 0 0 1 1.4 1.4v10.2l-2.6-1.6-2.5 1.6-2.5-1.6-2 1.2V3.6a1.4 1.4 0 0 1 1.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><line x1="5.3" y1="5.6" x2="10.5" y2="5.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><line x1="5.3" y1="8.2" x2="9.4" y2="8.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          <span class="more-link-text">
+            <span id="lbl-more-story" class="more-link-title">创作手记 · 幕后故事</span>
+            <span id="sub-more-story" class="more-link-sub">从课本插图到开源历史地图</span>
+          </span>
+        </a>
+        <a id="lnk-more-about" class="more-pop-link" role="menuitem" href="https://deanchen.me/about/" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.35"/><polygon points="6.6,6.6 10.9,5.1 9.4,9.4 5.1,10.9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          <span class="more-link-text">
+            <span id="lbl-more-about" class="more-link-title">作者博客 · 更多作品</span>
+            <span id="sub-more-about" class="more-link-sub">deanchen.me</span>
+          </span>
+        </a>
+        <a id="lnk-more-contact" class="more-pop-link" role="menuitem" href="mailto:deancsj@gmail.com?subject=%E6%B1%9F%E5%B1%B1%E6%97%B6%E5%BA%8F%E5%8F%8D%E9%A6%88">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.35"/><polyline points="2.3,4.1 8,8.6 13.7,4.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          <span class="more-link-text">
+            <span id="lbl-more-contact" class="more-link-title">留言与勘误</span>
+            <span id="sub-more-contact" class="more-link-sub">访客留言 · 史料勘误反馈</span>
+          </span>
+        </a>
+        <div class="more-pop-divider more-mobile-only" role="separator"></div>
+        <a id="lnk-more-github" class="more-pop-link more-mobile-only" role="menuitem" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="more-link-text">
+            <span id="lbl-more-github" class="more-link-title">GitHub 开源仓库</span>
+            <span id="sub-more-github" class="more-link-sub">DeanChensj/jiangshan-map · ★ Star</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <div id="workspace-body">
+      <div id="viewport-frame">
+        <div id="svg-stage-wrap">
+          <svg id="atlas-svg" class="terrain-active" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中国历史地图">
+            <defs>
+              <filter id="label-halo" x="-20%" y="-20%" width="140%" height="140%">
+                <feMorphology operator="dilate" radius="1.4" in="SourceAlpha" result="dilated" />
+                <feFlood flood-color="#f6f1e6" flood-opacity="0.92" result="bg" />
+                <feComposite in="bg" in2="dilated" operator="in" result="outline" />
+                <feMerge>
+                  <feMergeNode in="outline" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <linearGradient id="terrain-fade-h" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <linearGradient id="terrain-fade-v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <!-- The snapshot's own polities; prefecture and first-level region lines are clipped to them. -->
+              <clipPath id="prefecture-clip" clipPathUnits="userSpaceOnUse"><path id="prefecture-clip-path" /></clipPath>
+            </defs>
+            <rect id="ocean-bg" x="-2000" y="-2000" width="6000" height="6000" />
+            <g id="camera-rig">
+              <g id="grp-terrain">
+                <!-- Opacity lives on the wrapper so opaque detail tiles cover the base relief instead of double-blending with it. -->
+                <g id="terrain-relief-layer">
+                  <image id="terrain-relief-img" data-href="atlas/assets/terrain_relief.webp" data-href-mobile="atlas/assets/terrain_relief_mobile.webp" decoding="async" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
+                  <g id="grp-terrain-tiles"></g>
+                  <g id="grp-paleo-sea"></g>
+                </g>
+                <!-- Match the solid ocean background without an expensive SVG mask during zoom. -->
+                <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-h)" />
+                <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-v)" />
+              </g>
+              <g id="grp-neighbors"></g>
+              <g id="grp-provinces"></g>
+              <g id="grp-polities"></g>
+              <g id="grp-prefectures"></g>
+              <g id="grp-rivers"></g>
+              <g id="grp-ghost-diff"></g>
+              <g id="grp-corridors"></g>
+              <g id="grp-prov-names" class="is-hidden"></g>
+              <g id="grp-region-labels"></g>
+              <g id="grp-polity-labels"></g>
+              <g id="grp-settlements"></g>
+              <g id="grp-milestones"></g>
+              <g id="grp-journey"></g>
+              <g id="grp-challenge"></g>
+              <g id="grp-genealogy"></g>
+            </g>
+          </svg>
+          <div id="wuxia-sect-layer" role="group" aria-label="武林门派地点" hidden></div>
+        </div>
+
+        <div id="map-search-box" role="search" aria-label="快速检索历史人物、古今地名、州府、帝王年号与舆图寻址挑战">
+          <div class="search-input-wrap">
+            <svg class="search-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <input id="inp-map-search" type="search" autocomplete="off" placeholder="搜剧情 / 地名 / 年号" aria-label="搜历史人物（支持双人同框如：李白 杜甫）、古今地名、历史事件始末、州府或帝王年号" />
+            <button id="act-clear-search" class="search-clear-btn is-hidden" type="button" title="清空或关闭搜索" aria-label="清空或关闭搜索">×</button>
+          </div>
+          <ul id="map-search-results" class="search-results-list is-hidden" role="listbox"></ul>
+        </div>
+
+        <div id="map-key" aria-live="polite"></div>
+        <p id="wuxia-sect-empty" role="status" hidden>所选年份暂无可标注的门派地点</p>
+        <section id="wuxia-sect-card" aria-label="门派地点详情" hidden>
+          <button id="wuxia-sect-close" type="button" aria-label="关闭门派详情">×</button>
+          <div id="wuxia-sect-card-content"></div>
+        </section>
+
+        <div id="canvas-br-dock">
+          <button id="act-reset-camera" class="canvas-reset-btn" type="button" title="复位视图">
+            <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>
+            <span id="lbl-reset-camera">复位视图</span>
+          </button>
+          <div id="scale-bar-box" aria-hidden="true">
+            <div class="scale-label" id="scale-label-text">500 km</div>
+            <div class="scale-ruler" id="scale-ruler-bar"></div>
+          </div>
+        </div>
+
+        <button id="act-toggle-pane" type="button" title="收起编年侧栏（全屏看图）" aria-label="收起或展开编年侧栏"><span class="tp-arrow" aria-hidden="true">›</span><span class="tp-label" id="lbl-toggle-pane">全图</span></button>
+
+        <div id="challenge-card" class="is-hidden" role="region" aria-label="古地名挑战">
+          <div class="challenge-top">
+            <span id="txt-challenge-kicker" class="mode-pill is-active">舆图寻址</span>
+            <span id="challenge-step" class="pill-badge">第 1 / 5 题</span>
+            <span id="challenge-points" class="score-readout">得分 0</span>
+            <button id="act-close-challenge" class="icon-close" title="退出挑战" aria-label="退出挑战">
+              <svg class="ico-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div id="challenge-question" class="challenge-prompt"></div>
+          <div id="challenge-result" class="challenge-feedback is-hidden">
+            <span id="challenge-verdict"></span>
+            <div class="challenge-actions">
+              <button id="act-share-quiz" class="action-btn accent sm is-hidden" type="button"></button>
+              <button id="act-next-round" class="action-btn accent sm" type="button"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="challenge-mobile-dock" class="is-hidden" role="region" aria-label="舆图小试操作栏">
+          <span id="challenge-mobile-hint" class="challenge-mobile-hint"></span>
+          <button id="act-quiz-mobile-cta" class="action-btn accent challenge-mobile-cta is-hidden" type="button"></button>
+          <div id="challenge-mobile-finish-actions" class="challenge-mobile-finish-actions is-hidden">
+            <button id="act-quiz-mobile-again" class="action-btn challenge-mobile-again" data-track="act-next-round" type="button"></button>
+            <button id="act-quiz-mobile-share" class="action-btn accent challenge-mobile-share" data-track="act-share-quiz" type="button"></button>
+          </div>
+        </div>
+
+        <div id="genealogy-card" class="is-hidden" role="dialog" aria-label="古今地名沿革">
+          <div class="genealogy-header">
+            <div class="genealogy-heading-group">
+              <div class="genealogy-tag" id="txt-genealogy-kicker">点地溯源 · 古今政区沿革</div>
+              <div id="genealogy-heading" class="genealogy-title"></div>
+            </div>
+            <div class="genealogy-header-actions">
+              <button id="act-expand-genealogy" class="icon-close gen-expand-btn" type="button" title="展开/收起沿革面板" aria-expanded="false" aria-label="展开或收起沿革面板">
+                <svg class="ico-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L8.8 7.2M6.5 13.5h-4v-4M2.5 13.5l4.7-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="act-close-genealogy" class="icon-close" type="button" title="关闭" aria-label="关闭">
+                <svg class="ico-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="genealogy-sub" class="genealogy-sub"></div>
+          <div id="genealogy-body" class="genealogy-body">
+            <div id="genealogy-lore" class="pass-lore-banner is-hidden"></div>
+            <ol id="genealogy-timeline" class="genealogy-list"></ol>
+          </div>
+          <div id="genealogy-foot" class="genealogy-foot is-hidden"></div>
+        </div>
+
+        <div id="journey-card" class="is-hidden" role="region" aria-label="多站路线控制栏"></div>
+
+        <div id="milestone-balloon" class="is-hidden" role="dialog" aria-live="polite"></div>
+
+        <div id="hover-tip" class="is-hidden" role="tooltip"></div>
+
+        <div id="gesture-guide">滚轮缩放 · 拖拽平移 · 点击城名或双击任意处查沿革 · ← → 逐事件跳转（Shift+← → ±10年） · 空格播放</div>
+      </div>
+
+      <aside id="chronicle-pane" aria-label="历史时期详情">
+        <button id="polity-backbar" class="polity-backbar is-hidden" type="button"></button>
+        <div class="dynasty-banner" id="dynasty-banner-bar">
+          <div class="dynasty-title-row">
+            <h2 id="dynasty-title">南宋</h2>
+            <span id="dynasty-span" class="span-label">1127 — 1279</span>
+          </div>
+          <div class="seat-row">
+            <span class="seat-tag" id="txt-seat-label">都城</span>
+            <span id="dynasty-seat">临安</span>
+            <a id="lnk-dynasty-topic" class="topic-inline-link" href="https://deanchen.me/jiangshan-map/topics/nansong.html" target="_blank" rel="noopener" title="查阅《战国历史地图》专题图志与古今地名总表">图志</a>
+          </div>
+          <span id="mobile-peek-pills" class="mobile-peek-pills" aria-label="当前事件地点与入口"></span>
+          <button id="act-mobile-chronicle" class="mobile-chronicle-btn" type="button" aria-expanded="false">史志 · 事件 ▲</button>
+        </div>
+        <div id="mobile-peek-text" class="mobile-peek-text" role="button" tabindex="0"></div>
+
+        <p id="dynasty-summary" class="dynasty-desc"></p>
+
+        <div id="polity-extra" class="polity-extra is-hidden"></div>
+
+        <div class="milestone-section">
+          <div class="wuxia-list-head">
+            <h3 id="txt-milestones-heading">武侠事件</h3>
+            <label><span class="sr-only">筛选作品</span><select id="wuxia-book-filter"></select></label>
+          </div>
+          <p id="wuxia-event-count" class="wuxia-event-count"></p>
+          <p id="wuxia-coverage-notice" class="wuxia-coverage-notice" hidden>江山时序从公元前403年起提供疆域和政区，此处显示地形与可定位的剧情地点。</p>
+          <article id="wuxia-event-detail" class="wuxia-event-detail" aria-live="polite" hidden></article>
+          <ul id="milestone-list"></ul>
+        </div>
+
+        <div class="disclaimer-box" id="txt-disclaimer">
+          历史疆域与一级政区采用示意边界，剧情日期沿用小说编年。本站基于 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序</a>，是非官方衍生站。<a href="sources.html">资料来源与许可</a>。
+        </div>
+      </aside>
+    </div>
+
+    <footer id="scrubber-dock" aria-label="历史年份时间轴">
+      <div class="playback-controls-group">
+        <button id="act-autoplay" class="round-btn" type="button" title="自动播放 / 暂停（空格）" aria-label="播放" aria-pressed="false">
+          <svg class="ico-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><polygon points="4.5,2.8 13.2,8 4.5,13.2" fill="currentColor"/></svg>
+        </button>
+        <button id="act-play-speed" class="play-speed-btn" type="button" title="播放倍速 1×（点击切换 0.5× / 1× / 2× / 4×）" aria-label="播放倍速 1×">
+          <span id="lbl-play-speed">1×</span>
+        </button>
+        <button id="act-narrator" class="play-speed-btn narrator-btn" type="button" title="语音讲解（随自动播放朗读时间轴事件）" aria-label="语音讲解（随自动播放朗读时间轴事件）" aria-pressed="false">
+          <svg class="ico-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.2 6.2h2.3L7.8 3.4v9.2L4.5 9.8H2.2V6.2z" fill="currentColor"/><path d="M10.1 5.4a3.5 3.5 0 0 1 0 5.2M12.1 3.6a6.1 6.1 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div id="scrubber-rail-wrap">
+        <div id="scrubber-Bubble" aria-live="polite">
+          <span id="bubble-text">1205年</span>
+        </div>
+        <div id="scrubber-viewport">
+          <div id="scrubber-content">
+            <div id="scrubber-track" role="slider" tabindex="0" aria-valuemin="-476" aria-valuemax="2026" aria-valuenow="1205" aria-label="年份滑块" aria-description="滚轮缩放时间轴，双击恢复全览">
+              <div id="dynasty-bands"></div>
+              <div id="scrubber-motion"><div id="scrubber-handle"></div></div>
+            </div>
+            <div id="scrubber-ticks"></div>
+          </div>
+        </div>
+        <div id="timeline-crop-mask-left" class="timeline-crop-mask" aria-hidden="true"></div>
+        <div id="timeline-crop-mask-right" class="timeline-crop-mask" aria-hidden="true"></div>
+        <div id="timeline-start" class="timeline-edge timeline-edge-start" data-timeline-part="start" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="拖动左缘裁切放大时间轴（双击恢复全览）" title="向内拖动左缘裁切放大时间轴；双击恢复全览"></div>
+        <div id="timeline-end" class="timeline-edge timeline-edge-end" data-timeline-part="end" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="拖动右缘裁切放大时间轴（双击恢复全览）" title="向内拖动右缘裁切放大时间轴；双击恢复全览"></div>
+      </div>
+
+      <div class="year-stepper">
+        <button id="act-step-prev" class="step-nav-btn" type="button" title="上一历史阶段 / 事件节点（←）· Shift+← 退十年" aria-label="上一历史节点">‹</button>
+        <input id="inp-year" type="number" min="-476" max="2026" step="1" value="1205" aria-label="输入年份（负数为公元前）" />
+        <span class="unit-label" id="txt-year-suffix">年</span>
+        <button id="act-step-next" class="step-nav-btn" type="button" title="下一历史阶段 / 事件节点（→）· Shift+→ 进十年" aria-label="下一历史节点">›</button>
+      </div>
+    </footer>
+  </div>
+    </section>
+
+    <section id="relations-page" class="workspace relations-page" aria-labelledby="relations-title" hidden>
+      <div class="intro">
+        <div>
+          <h1 id="relations-title">人物关系</h1>
+          <p>按作品浏览江湖人物，点开节点追查师承、亲缘和恩怨。</p>
+        </div>
+        <div class="relations-toolbar">
+          <div class="relations-search" id="relations-search" role="search">
+            <div class="relations-search-field">
+              <label for="character-search" class="sr-only">搜人物、别号或门派</label>
+              <input id="character-search" type="search" role="combobox" placeholder="搜人物、别号或门派"
+                     autocomplete="off" aria-autocomplete="list" aria-expanded="false"
+                     aria-controls="character-results">
+            </div>
+            <ul id="character-results" class="character-results" role="listbox" aria-label="人物搜索结果" hidden></ul>
+            <p id="character-search-status" class="sr-only" role="status"></p>
+            <p id="character-search-empty" class="character-results search-empty" hidden>未找到匹配的人物。</p>
+          </div>
+          <label class="relations-book-control">
+            <span class="sr-only">筛选作品</span>
+            <select id="relations-book"></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="relationship-atlas">
+        <section class="relationship-network" aria-label="可交互的人物关系图">
+          <div id="relationship-graph"></div>
+          <div class="network-summary">
+            <strong id="network-book"></strong>
+            <span id="network-count"></span>
+          </div>
+          <div class="map-controls network-controls" role="group" aria-label="图谱视图">
+            <button id="graph-zoom-in" type="button" title="放大图谱" aria-label="放大图谱">+</button>
+            <button id="graph-zoom-out" type="button" title="缩小图谱" aria-label="缩小图谱">−</button>
+            <button id="graph-reset" type="button" title="重置图谱视图" aria-label="重置图谱视图">⌖</button>
+          </div>
+          <details class="ink-legend" id="ink-legend" open>
+            <summary>凡例</summary>
+            <div class="ink-legend-content">
+              <div id="relation-types" class="relation-types" role="group" aria-label="筛选关系类型"></div>
+              <ul class="ink-legend-symbols">
+                <li><i class="ink-symbol seal-mark"></i>主角 · 朱印</li>
+                <li><i class="ink-symbol major-mark"></i>要角 · 浓墨</li>
+                <li><i class="ink-symbol minor-mark"></i>配角 · 淡墨</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+        <div class="relationship-footer">
+          <button id="graph-neighbors" type="button" class="graph-neighbors" aria-pressed="false" hidden>只看直接关系</button>
+          <a class="relationship-credit" href="https://github.com/stephninja028-creator/Jinyong_network-map"
+             target="_blank" rel="noopener noreferrer">图谱来源 · 江湖谱</a>
+        </div>
+        <aside id="character-profile" class="character-profile" aria-label="人物资料与关联" hidden></aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
